@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: multimodal-meeting-analytics-demo
+    runtime: docker
+    plan: 1c-2g
+    healthCheckPath: /api/health
+    envVars:
+      - key: RESONANCE_DATA_DIR
+        value: /var/data
+      - key: RESONANCE_DATABASE_URL
+        value: sqlite:////var/data/resonance.db
+      - key: RESONANCE_MODEL_DIR
+        value: /opt/render/project/src/.cache/models
+      - key: RESONANCE_CPU_THREADS
+        value: 1
+      - key: RESONANCE_MAX_UPLOAD_MB
+        value: 128
+      - key: RESONANCE_MAX_DURATION_SECONDS
+        value: 900
+    disk:
+      name: demo-data
+      mountPath: /var/data
+      sizeGB: 10
