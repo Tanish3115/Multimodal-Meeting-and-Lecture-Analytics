@@ -36,7 +36,7 @@ testpaths = ["v1/tests"]
 markers = ["inference: requires actual acquired model weights", "integration: requires FFmpeg"]
 
 [tool.vercel]
-entrypoint = "v1/backend/app/main.py"
+entrypoint = "v1.backend.app.main:app"
 
 [tool.ruff]
 line-length = 110
